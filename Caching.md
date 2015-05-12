@@ -2,6 +2,7 @@ Please read about Spring Framework's [Cache Abstraction](http://docs.spring.io/s
 
 ***
 
+* What should get cached? All data that is written once and read multiple times. In ARSnova, there is an inherent 1:n relationship between teachers and students. This makes everything the teacher creates a candidate for caching. But there are more opportunities, like students' answers that are mostly written once and cannot be changed afterwards. Be aware though that in this case, once a new answer comes in, the cache has to be invalidated. With many students answering questions at the same time the effects of caching go away since the cache is invalidated all the time.
 * Use `CacheBuster` to clear cache entries based on events
 * `@Cacheable`, `@CachePut`, `@CacheEvict`, `@Caching`
 * Caching requires use of Spring Proxies: methods invoked using `this` ignore all caching annotations. They only work across object boundaries because Spring is only able to intercept calls if they are going through a Spring Proxy. This could only be solved using AOP, but we have no intention to support this in the near future.
