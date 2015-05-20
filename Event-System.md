@@ -4,4 +4,4 @@ Important interfaces:
 
 * ApplicationEventPublisherAware
 * NovaEventVisitor
-* ApplicationListener<NovaEvent>
+* ApplicationListener\<NovaEvent\>
