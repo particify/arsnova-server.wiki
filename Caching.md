@@ -11,3 +11,16 @@ Please read about Spring Framework's [Cache Abstraction](http://docs.spring.io/s
   * Bad: `public ResultObject notVeryCacheable(String sessionId, String questionVariant, String subject)` requires complex key construction using Spring Expression Language (SpEL): `@Cacheable(value = "notverycacheable", key = "#p0.concat('-').concat(#p1).concat('-').concat(#p2)")`
   * Good: `public ResultObject veryCacheable(Session session)` can be cached with `@Cacheable("verycacheable")`
 * Do not rely on the cache's existence: Keep expensive calls to a minimum, i.e., do not hit the database multiple times even though you think further calls are served by the cache.
+
+# List of cache entries and associated keys
+
+Here is a list of all caches, their keys, and a short description.
+
+## Question
+
+* Cache name: `skillquestions`, key: `Session` entity -- Contains all questions for the specified session irrespective of their variant.
+
+## Session
+
+* `sessions`, keyword of session -- Contains sessions identified by their keywords.
+* `sessions`, database id of session -- Although it shares the name of the previously mentioned cache, it is in essence a different cache because the keys are different. This means that the same `Session` object might be associated with two different keys.
