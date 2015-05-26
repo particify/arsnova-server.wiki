@@ -6,6 +6,7 @@ Please read about Spring Framework's [Cache Abstraction](http://docs.spring.io/s
 * Use `CacheBuster` to clear cache entries based on events
 * `@Cacheable`, `@CachePut`, `@CacheEvict`, `@Caching`
 * Caching requires use of Spring Proxies: methods invoked using `this` ignore all caching annotations. They only work across object boundaries because Spring is only able to intercept calls if they are going through a Spring Proxy. This could only be solved using AOP, but we have no intention to support this in the near future.
+  * Exception: Since the `databaseDao` bean needs to call several methods on the same object, we implemented a workaround that allows access to the bean's proxy. When `getDatabaseDao()` is called within the bean, the proxy is returned that should be used instead of `this`.
 * Design for caching: Use domain objects, provide `equals`/`hashCode` methods, make it easy to update or delete cache entries
   * Bad: `public ResultObject notVeryCacheable(String sessionId, String questionVariant, String subject)` requires complex key construction using Spring Expression Language (SpEL): `@Cacheable(value = "notverycacheable", key = "#p0.concat('-').concat(#p1).concat('-').concat(#p2)")`
   * Good: `public ResultObject veryCacheable(Session session)` can be cached with `@Cacheable("verycacheable")`
