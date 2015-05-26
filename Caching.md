@@ -19,6 +19,10 @@ Here is a list of all caches, their keys, and a short description.
 ## Question
 
 * Cache name: `skillquestions`, key: `Session` entity -- Contains all questions for the specified session irrespective of their variant.
+* `lecturequestions`, `Session` entity
+* `preparationquestions`, `Session` entity
+* `flashcarquestions`, `Session` entity
+* `questions`, `Question` entity -- Contains single question objects
 
 ## Session
 
