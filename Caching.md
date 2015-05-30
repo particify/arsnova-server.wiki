@@ -39,13 +39,17 @@ Here is a list of all caches, their keys, and a short description.
 
 ### Question
 
-* Cache name: `skillquestions`, key: `Session` entity -- Contains all questions for the specified session irrespective of their variant.
-* `lecturequestions`, `Session` entity
-* `preparationquestions`, `Session` entity
-* `flashcarquestions`, `Session` entity
-* `questions`, `Question` entity -- Contains single question objects
+Cache name | Key | Description
+-----------|-----|------------
+`skillquestions`| `Session` entity | Contains all questions for the specified session irrespective of their variant.
+`lecturequestions` | `Session` entity | Contains all "lecture" variant questions for the specified session.
+`preparationquestions` | `Session` entity | Contains all "preparation" variant questions for the specified session.
+`flashcarquestions` | `Session` entity | Contains all "flashcard" variant questions for the specified session.
+`questions` | `Question` entity | Contains single question objects.
 
 ### Session
 
-* `sessions`, keyword of session -- Contains sessions identified by their keywords.
-* `sessions`, database id of session -- Although it shares the name of the previously mentioned cache, it is in essence a different cache because the keys are different. This means that the same `Session` object might be associated with two different keys.
+Cache name | Key | Description
+-----------|-----|------------
+`sessions` | keyword of session | Contains sessions identified by their keywords.
+`sessions` | database id of session | Although it shares the name of the previously mentioned cache, it is in essence a different cache because the keys are different. This means that the same `Session` object might be associated with two different keys.
