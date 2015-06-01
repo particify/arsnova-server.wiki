@@ -37,8 +37,6 @@ One last word of caution: Your code should not rely on the cache's existence, an
 
 Here is a list of all caches, their keys, and a short description.
 
-### Question
-
 Cache name | Key | Description
 -----------|-----|------------
 `skillquestions`| `Session` entity | Contains all questions for the specified session irrespective of their variant.
@@ -46,10 +44,9 @@ Cache name | Key | Description
 `preparationquestions` | `Session` entity | Contains all "preparation" variant questions for the specified session.
 `flashcarquestions` | `Session` entity | Contains all "flashcard" variant questions for the specified session.
 `questions` | `Question` entity | Contains single question objects.
-
-### Session
-
-Cache name | Key | Description
------------|-----|------------
+`questions` | database id of question | Although it shares the name of the previously mentioned cache, it is in essence a different cache because the keys are different. This means that the same `Question` object might be associated with two different keys.
+`answers`| `Question` entity | Contains single answer objects.
+`learningprogress` | `Session` entity | Contains `CourseScore` objects to calculate the learning progress values for the specified session.
 `sessions` | keyword of session | Contains sessions identified by their keywords.
 `sessions` | database id of session | Although it shares the name of the previously mentioned cache, it is in essence a different cache because the keys are different. This means that the same `Session` object might be associated with two different keys.
+`statistics` | -- | Contains a single, global statistics object.
