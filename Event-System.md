@@ -5,3 +5,19 @@ Important interfaces:
 * ApplicationEventPublisherAware
 * NovaEventVisitor
 * ApplicationListener\<NovaEvent\>
+
+## How to send events?
+
+A class is able to send events by implementing the `ApplicationEventPublisherAware` interface. It consists of one method to inject an `ApplicationEventPublisher`, which can then be used to send the events like so:
+```java
+publisher.publishEvent(theEvent);
+```
+where `theEvent` is an object of type `ApplicationEvent`. For ARSnova, the base class `NovaEvent` should be used instead. All of ARSnova's internal events are subtypes of `NovaEvent`.
+
+_Note_: Events are sent and received on the same thread, i.e., it is a synchronous operation.
+
+## How to receive events?
+
+## How to create custom events?
+
+Subclass either `NovaEvent` or `SessionEvent`. The former is for generic events that are not tied to a specific session, while the latter is for cases where the event only makes sense in the context of a session.
