@@ -1,10 +1,6 @@
-This page will contain a description of how to use ARSnova's internal events and how to add your own.
+ARSnova's event system allows objects to act upon changes to any of ARSnova's data structures. For example, if a new question is created, a `NewQuestionEvent` is sent out and any object that is interested can receive the question itself along with meta data such as the relevant `Session`. Among other use cases, the event is used to notify clients via Web Socket.
 
-Important interfaces:
-
-* ApplicationEventPublisherAware
-* NovaEventVisitor
-* ApplicationListener\<NovaEvent\>
+Events offer a way to dynamically update data without the need to poll the database for changes. For instance, if clients are interested in the number of currently available questions, the respective Bean could initialize the number using the database, while keeping it up to date using events.
 
 ## How to send events?
 
